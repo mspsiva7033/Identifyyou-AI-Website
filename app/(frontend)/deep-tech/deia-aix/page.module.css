@@ -1,6 +1,6 @@
 .pageWrap {
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   font-family: var(--font-ibm-plex, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
 }
 

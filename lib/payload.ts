@@ -5489,6 +5489,8 @@ export async function getCaseStudies(): Promise<CaseStudySummary[]> {
 
 export async function getCaseStudyBySlug(slug: string): Promise<CaseStudyDetail | null> {
   const slugAliases: Record<string, string[]> = {
+    'end-to-end-inspection-cell': ['machine-vision', 'end-to-end-inspection-cell'],
+    'precision-vision-ai-setup': ['vision-ai-complex-dimension', 'precision-vision-ai-setup'],
     'optimizing-shipment-and-fleet-operations': ['optimizing-shipment-fleet-snowflake', 'optimizing-shipment-and-fleet-operations'],
     'ai-powered-procurement': ['procurement-operations-intelligence', 'ai-powered-procurement'],
     'overcoming-data-access-challenges': [

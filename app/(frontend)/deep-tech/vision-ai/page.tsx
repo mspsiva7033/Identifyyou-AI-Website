@@ -3,19 +3,57 @@ import React from 'react'
 import Link from 'next/link'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
-import { FlowChain } from '@/components/ui/FlowChain'
 import styles from './page.module.css'
 
 export const metadata: Metadata = {
   title: 'Vision AI for Industrial Inspection',
   description:
-    'Engineer production-grade Vision AI inspection systems combining high-speed imaging, deep learning, precision measurement, and robotics integration.',
+    'IdentifYou engineers complete Vision AI inspection systems for manufacturing, with customer success stories across automotive, float glass, assembly, metals, textiles and effluent treatment.',
   alternates: {
     canonical: '/deep-tech/vision-ai',
   },
 }
 
-const cellNodes = [
+interface StatItem {
+  value: string
+  label: string
+  highlight?: boolean
+}
+
+interface CasePoint {
+  lead: string
+  text: string
+}
+
+interface BrochureCase {
+  id: string
+  image: string
+  alt: string
+  caption: string
+  industry: string
+  title: string
+  metricValue: string
+  metricLabel: string
+  points: CasePoint[]
+  picVariant?: 'sketch' | 'cover'
+  href?: string
+  linkLabel?: string
+}
+
+interface DifferenceStep {
+  num: string
+  title: string
+  desc: string
+}
+
+const heroStats: StatItem[] = [
+  { value: '16 µm', label: 'Tolerance verified on every part' },
+  { value: '98%', label: 'Fewer false positives' },
+  { value: '<10 ms', label: 'Edge inference latency' },
+  { value: '6 industries', label: 'Automotive to effluent treatment' },
+]
+
+const cellFlow: string[] = [
   'Part Feeder',
   'Conveyor',
   'Fixture',
@@ -25,18 +63,7 @@ const cellNodes = [
   'Sorting / Next Process',
 ]
 
-const precisionNodes = [
-  'Image Acquisition',
-  'Processing',
-  'AI Inference',
-  'Measurement',
-  'Decision',
-  'Automated Action',
-]
-
-const topSenseFlow = ['Sense', 'Analyze', 'Measure', 'Decide', 'Act']
-
-const equipmentTags = [
+const equipmentTags: string[] = [
   'Custom Fixtures & Nests',
   'Production-Grade Inspection Stations',
   'Conveyors',
@@ -50,24 +77,220 @@ const equipmentTags = [
   'Safety & Guarding',
 ]
 
-const threeCaseStudies = [
+const precisionMetrics: StatItem[] = [
+  { value: '100%', label: 'ZERO-MISS DETECTION' },
+  { value: '98%', label: 'REDUCTION IN FALSE POSITIVES' },
+  { value: '<10ms', label: 'EDGE INFERENCE LATENCY' },
+  { value: '16 µm', label: 'TOLERANCE ON CRITICAL DIAMETERS', highlight: true },
+]
+
+const precisionFlow: string[] = [
+  'Image Acquisition',
+  'Processing',
+  'AI Inference',
+  'Measurement',
+  'Decision',
+  'Automated Action',
+]
+
+const stackLayers: { key: string; desc: string }[] = [
+  { key: 'SENSE', desc: 'UV, laser, 3D, X-ray and thermal optics' },
+  { key: 'DECIDE', desc: 'CNNs, segmentation, GANs, 3D metrology' },
+  { key: 'RUN', desc: 'TensorRT / ONNX at the edge, MISRA-C core' },
+  { key: 'ACT', desc: 'Relays, sorting, OPC UA, MES, alerts' },
+]
+
+const jumpLinks: { href: string; label: string }[] = [
+  { href: '#automotive', label: 'Automotive components' },
+  { href: '#float-glass', label: 'Float glass' },
+  { href: '#assembly', label: 'Assembly & traceability' },
+  { href: '#metals', label: 'Metals & process' },
+  { href: '#textiles', label: 'Textiles' },
+  { href: '#industrial-iot', label: 'Industrial IoT' },
+]
+
+const brochureCases: BrochureCase[] = [
   {
-    title: 'Transforming Wind Turbine Telemetry into Predictive AI Intelligence',
-    tag: 'RENEWABLE ENERGY · PREDICTIVE AI',
-    url: '/success-stories',
-    desc: 'Transforming wind turbine telemetry into real-time predictive AI intelligence for failure prevention, gearbox health monitoring, and energy yield optimization.',
+    id: 'automotive',
+    image: '/images/vision-ai/case01-cell.jpg',
+    alt: 'Pencil sketch of the eMARK MICRONS inspection cell measuring a flanged hub',
+    caption: 'eMARK MICRONS: a turnkey cell combining 3D metrology, X-ray NDT and AI surface inspection.',
+    industry: '01 · Automotive components',
+    title: 'Dimensional inspection to micron tolerances',
+    metricValue: '16 µm',
+    metricLabel: 'dimensional tolerance verified on critical diameters, on every part.',
+    picVariant: 'sketch',
+    points: [
+      {
+        lead: 'One-flash 3D capture.',
+        text: '405 nm blue-light fringe projection, 100 × 100 mm field, no part rotation.',
+      },
+      {
+        lead: 'Sub-pixel fitting.',
+        text: 'Virtual pin fitting checks ID major, ID BPD, OD DOP and hub thickness.',
+      },
+      {
+        lead: 'No re-clamping error.',
+        text: 'A precision 3-V block nest holds each part; Gauge R&R validated.',
+      },
+      {
+        lead: 'Below the surface too.',
+        text: 'X-ray finds porosity to 50 µm; 360° AI imaging at 15 µm/pixel.',
+      },
+    ],
+    href: '/success-stories/vision-ai-complex-dimension',
+    linkLabel: 'See the precision setup →',
   },
   {
-    title: 'Zebra Line Inspection',
-    tag: 'GLASS MANUFACTURING · VISION AI',
-    url: '/success-stories/zebra-line-inspection',
-    desc: 'High-speed, continuous float glass web inspection using multi-spectral cameras and deep learning models to detect optical defects, bubbles, and inclusions at line speeds.',
+    id: 'float-glass',
+    image: '/images/vision-ai/case02-zebra.jpg',
+    alt: 'Zebra-board distortion signatures in float glass',
+    caption: 'Zebra-board distortion signatures read with laser optics.',
+    industry: '02 · Float glass',
+    title: 'Rule-based to AI, safely',
+    metricValue: '98%',
+    metricLabel: 'fewer false positives from dust, water spots and flicker.',
+    points: [
+      {
+        lead: 'Hybrid core.',
+        text: 'MISRA-C / LabVIEW keeps the line running; AI runs decoupled at the edge.',
+      },
+      {
+        lead: 'Rare defects, covered.',
+        text: 'GAN-made defects and cloud MLOps keep the model learning.',
+      },
+      {
+        lead: 'Predictive.',
+        text: 'Defect logs plus furnace data flag a failing zone or roller days ahead.',
+      },
+    ],
+    href: '/success-stories/zebra-line-inspection',
+    linkLabel: 'Read the Zebra Line Inspection story →',
   },
   {
-    title: 'Transforming Effluent Treatment Plants (ETP) through AI-Driven Industrial IoT (IIoT)',
-    tag: 'PROCESS & ETP · INDUSTRIAL IOT',
-    url: '/success-stories',
-    desc: 'AI-driven IIoT architecture for continuous water quality monitoring, automated chemical dosing optimization, and real-time compliance management in effluent treatment plants.',
+    id: 'assembly',
+    image: '/images/vision-ai/case03-tray.jpg',
+    alt: 'Schematic of a tray with a missing part and a mixed model flagged in orange',
+    caption: 'Schematic: a missing part and a mixed model flagged (orange).',
+    industry: '03 · Assembly & traceability',
+    title: 'Every tray, verified',
+    metricValue: '11',
+    metricLabel: 'automated checks per tray, from missing part to mixed model.',
+    points: [
+      {
+        lead: 'Recipe-driven.',
+        text: 'A QR scan loads the recipe; a laser sensor confirms height first.',
+      },
+      {
+        lead: 'Identity, not presence.',
+        text: 'Verifies QR data and part numbers; flags mixed parts or models.',
+      },
+      {
+        lead: 'Clear verdict.',
+        text: 'Colour-coded PASS / FAIL with the reason, logged and CSV-exported.',
+      },
+    ],
+  },
+  {
+    id: 'metals',
+    image: '/images/vision-ai/case04-thermal.jpg',
+    alt: 'Thermal sensor on a foundry line streaming OPC UA to an edge device that sends a WhatsApp alert',
+    caption: 'Anomaly caught at the edge; the alert reaches the team on WhatsApp.',
+    industry: '04 · Metals & process',
+    title: 'Thermal watch, no PC',
+    metricValue: '1–32',
+    metricLabel: 'Fluke TV30 / T40 thermal sensors per edge gateway, monitored 24/7.',
+    points: [
+      {
+        lead: 'Plug and play.',
+        text: 'Streams OPC UA over Ethernet, with Wi-Fi and a mobile app.',
+      },
+      {
+        lead: 'Instant alerts.',
+        text: 'On-device anomaly detection pushes WhatsApp alerts, e.g. a hot foundry zone.',
+      },
+      {
+        lead: 'Secure.',
+        text: 'Local processing, outbound-only traffic, industrial-hardened build.',
+      },
+    ],
+    href: '/success-stories/fluke-t40',
+    linkLabel: 'Read the Fluke T40 story →',
+  },
+  {
+    id: 'textiles',
+    image: '/images/vision-ai/case05-pattscan.jpg',
+    alt: 'pattSCAN machine with UV lighting, high-resolution cameras, weighing system and a dedicated PC',
+    caption: 'pattSCAN: UV lighting, HR cameras, weighing and a dedicated PC.',
+    industry: '05 · Textiles · pattSCAN',
+    title: 'Yarn shade, caught early',
+    metricValue: '2',
+    metricLabel: 'views of each package: top-view UV pattern scan and side-view HR area scan.',
+    points: [
+      {
+        lead: 'The flaw.',
+        text: 'Shade varies between and within packages, showing up later in dyed fabric.',
+      },
+      {
+        lead: 'The cost.',
+        text: 'Rejecting sections, re-dyeing or washing is slow and financially unviable.',
+      },
+      {
+        lead: 'The fix.',
+        text: 'UV vision at package delivery stops off-shade yarn before it moves on.',
+      },
+    ],
+    href: '/success-stories/machine-vision',
+    linkLabel: 'Read the Machine Vision story →',
+  },
+  {
+    id: 'industrial-iot',
+    image: '/images/vision-ai/case06-effluent.jpg',
+    alt: 'Effluent treatment plant aeration tank',
+    caption: 'mBASE monitors effluent flow at the treatment plant.',
+    industry: '06 · Industrial IoT · mBASE',
+    title: 'Effluent flow, visible from anywhere',
+    metricValue: '2',
+    metricLabel: 'flow sensors per device, reported to the cloud from the treatment plant.',
+    picVariant: 'cover',
+    points: [
+      {
+        lead: 'No plant network.',
+        text: 'SIM-based GPRS sends values straight to the cloud.',
+      },
+      {
+        lead: 'Client-ready.',
+        text: 'Custom report formats and user-set warning limits.',
+      },
+      {
+        lead: 'Beyond flow.',
+        text: 'The same AI-driven IIoT approach covers water quality monitoring, chemical dosing optimisation and compliance reporting.',
+      },
+    ],
+    href: '/success-stories',
+    linkLabel: 'Read the ETP story →',
+  },
+]
+
+const differenceFlow: string[] = ['Sense', 'Analyze', 'Measure', 'Decide', 'Act']
+
+const differenceSteps: DifferenceStep[] = [
+  { num: '1', title: 'Advanced Imaging', desc: '2D · 3D · UV · Thermal · Laser · X-ray' },
+  {
+    num: '2',
+    title: 'AI & Vision Intelligence',
+    desc: 'Detection · Classification · Anomaly Detection · Measurement',
+  },
+  { num: '3', title: 'Precision Engineering', desc: 'Fixtures · Nests · Tooling · Positioning' },
+  {
+    num: '4',
+    title: 'Industrial Automation',
+    desc: 'Conveyors · Robots · Pick & Place · PLC · Sorting',
+  },
+  {
+    num: '5',
+    title: 'Production Deployment',
+    desc: 'Cycle Time · Throughput · Integration · Commissioning',
   },
 ]
 
@@ -76,365 +299,352 @@ export default function VisionAIPage() {
     <div className={styles.page}>
       <Header />
 
-      {/* 1. TOP HERO BANNER */}
+      {/* 1. TOP HERO BANNER (STANDARD 450PX HEIGHT) */}
       <section className={styles.sectionHeroBanner}>
         <img
           src="/images/vision_ai_hero_new.png"
           alt="Vision AI Background"
-          width="1920"
-          height="1080"
+          width={1920}
+          height={1080}
           className={styles.heroBgImage}
         />
         <div className={styles.heroDarkOverlay} />
         <div className={styles.heroContainer}>
           <div className={styles.heroCardDark}>
-            <div className={styles.eyebrowGreen}>VISION AI</div>
-            <h1 className={styles.heroTitle}>
-              Intelligent Vision for Intelligent Manufacturing
-            </h1>
-            <p className={styles.heroDesc}>
+            <p className={styles.kick} style={{ color: '#94c640' }}>
+              Vision AI
+            </p>
+            <h1 className={styles.heroTitle}>Intelligent Vision for Intelligent Manufacturing</h1>
+            <p className={styles.heroLead}>
               Transform images into actionable intelligence for quality, production and automated operations.
+            </p>
+            <p className={styles.heroSub}>
               IdentifYou engineers AI-powered visual intelligence for modern manufacturing, transforming visual data into
               precise, real-time operational decisions.
             </p>
-            <div className={styles.btnGroup}>
-              <Link href="/contact" className={styles.btnPrimary}>
+            <div className={styles.ctas}>
+              <Link className={`${styles.btn} ${styles.btnLime}`} href="/contact">
                 Talk to a Vision AI Expert
               </Link>
-              <Link href="/success-stories" className={styles.btnSecondaryDark}>
+              <a className={`${styles.btn} ${styles.btnGhost}`} href="#success-stories">
                 Explore Success Stories
-              </Link>
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. MAIN INTRO SECTION */}
-      <section className={styles.sectionIntro}>
-        <h2 className={styles.introTitle}>AI-Powered Visual Intelligence for Manufacturing</h2>
-        <p className={styles.introParagraph}>
-          We don&apos;t just develop a vision model or install a camera. We engineer complete Vision AI inspection
-          systems — combining advanced imaging, AI, precision measurement, custom fixtures, automation and
-          production-line integration. From precision inspection and measurement to intelligent process control, we engineer
-          solutions designed for real-world manufacturing environments. <span className={styles.introBold}>See better. Decide faster. Operate smarter.</span>
-        </p>
-      </section>
-
-      {/* 3. INSPECTION CELL SECTION (PDF Page 2 Top) */}
-      <section className={styles.sectionDarkCell}>
-        <div className={styles.darkCellCard}>
-          <div className={styles.eyebrowGreen}>PRODUCTION ENGINEERING</div>
-          <h2 className={styles.darkCellTitle}>We Engineer the Complete Inspection Cell</h2>
-
-          <div className={styles.cellDiagramBox}>
-            <img
-              src="/images/end_to_end_inspection_cell.png"
-              alt="Full inspection cell: part feeder, conveyor, fixture, vision system, robot arm, sorting bins"
-              width="1024"
-              height="1024"
-              className={styles.realImg}
-            />
-          </div>
-
-          <FlowChain nodes={cellNodes} />
-
-          <div className={styles.equipmentTagsGrid}>
-            {equipmentTags.map((tag) => (
-              <span key={tag} className={styles.equipmentTag}>
-                {tag}
-              </span>
+      {/* 1.5. HERO STATS BANNER */}
+      <section className={styles.statsBanner}>
+        <div className={styles.w}>
+          <div className={styles.heroStats}>
+            {heroStats.map((stat) => (
+              <div key={stat.label} className={styles.heroStat}>
+                <b>{stat.value}</b>
+                <span>{stat.label}</span>
+              </div>
             ))}
           </div>
+        </div>
+      </section>
 
-          <div className={styles.quoteBox}>
-            <p className={styles.quoteText}>
+      {/* 2. INTRO */}
+      <section className={`${styles.sec} ${styles.wh} ${styles.intro}`}>
+        <div className={styles.w}>
+          <h2 className={styles.h2}>AI-Powered Visual Intelligence for Manufacturing</h2>
+          <p className={styles.lede}>
+            We don&apos;t just develop a vision model or install a camera. We engineer complete Vision AI inspection
+            systems, combining advanced imaging, AI, precision measurement, custom fixtures, automation and
+            production-line integration.
+          </p>
+          <p className={styles.lede}>
+            From precision inspection and measurement to intelligent process control, we engineer solutions designed for
+            real-world manufacturing environments. One discipline behind every one: get the physics right, run the AI
+            at the edge, close the loop into the plant.
+          </p>
+          <p className={styles.introTag}>See better. Decide faster. Operate smarter.</p>
+        </div>
+      </section>
+
+      {/* 3. COMPLETE INSPECTION CELL */}
+      <section className={`${styles.sec} ${styles.dk}`}>
+        <div className={`${styles.w} ${styles.split}`}>
+          <div>
+            <p className={styles.kick}>Production engineering</p>
+            <h2 className={styles.h2}>
+              We Engineer the Complete <span>Inspection Cell</span>
+            </h2>
+            <div className={styles.flow}>
+              {cellFlow.map((node, idx) => (
+                <React.Fragment key={node}>
+                  <span>{node}</span>
+                  {idx < cellFlow.length - 1 && <i>→</i>}
+                </React.Fragment>
+              ))}
+            </div>
+            <div className={styles.chips}>
+              {equipmentTags.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
+            </div>
+            <blockquote className={styles.quote}>
               &ldquo;The objective is not merely to achieve inspection accuracy. It is to achieve that accuracy reliably
               within the production line&apos;s required cycle time and throughput.&rdquo;
-            </p>
-          </div>
-
-          <div style={{ marginTop: '28px' }}>
-            <Link href="/success-stories/end-to-end-inspection-cell" className={styles.btnPrimary}>
+            </blockquote>
+            <Link className={styles.inlineLink} href="/success-stories/machine-vision">
               Explore More → End to End Inspection Cell
             </Link>
           </div>
+          <div className={styles.shot}>
+            <img
+              src="/images/end_to_end_inspection_cell.png"
+              alt="Full inspection cell: part feeder, conveyor, fixture, vision system, robot arm, sorting bins"
+              width={1024}
+              height={1024}
+            />
+          </div>
         </div>
       </section>
 
-      {/* 4. PRECISION VISION AI SECTION (PDF Page 2 Bottom) */}
-      <section className={styles.sectionPrecision}>
-        <div className={styles.precisionGrid}>
-          <div className={styles.precisionVisualBox}>
+      {/* 4. PRECISION + PERFORMANCE */}
+      <section className={`${styles.sec} ${styles.wh}`}>
+        <div className={`${styles.w} ${styles.split} ${styles.splitRev}`}>
+          <div>
+            <p className={styles.kick}>Precision + performance</p>
+            <h2 className={styles.h2}>
+              Precision Without Compromising <span>Production Speed</span>
+            </h2>
+            <p className={styles.lede}>
+              Complex manufacturing applications often demand extremely tight tolerances. Our Vision AI systems are
+              engineered around the required accuracy, resolution, repeatability and production cycle time, not simply
+              around the choice of camera.
+            </p>
+            <div className={styles.metrics}>
+              {precisionMetrics.map((m) => (
+                <div key={m.label} className={`${styles.metric} ${m.highlight ? styles.metricNew : ''}`}>
+                  <b>{m.value}</b>
+                  <span>{m.label}</span>
+                </div>
+              ))}
+            </div>
+            <div className={styles.flow}>
+              {precisionFlow.map((node, idx) => (
+                <React.Fragment key={node}>
+                  <span>{node}</span>
+                  {idx < precisionFlow.length - 1 && <i>→</i>}
+                </React.Fragment>
+              ))}
+            </div>
+            <Link className={styles.inlineLink} href="/success-stories/vision-ai-complex-dimension">
+              Explore Precision Vision AI Setup →
+            </Link>
+          </div>
+          <div className={styles.shot}>
             <img
               src="/images/precision_mechanical_measurement.png"
               alt="Precision mechanical component with dimensional measurement overlays"
-              width="1024"
-              height="1024"
-              className={styles.realImg}
+              width={1024}
+              height={1024}
             />
-          </div>
-
-          <div>
-            <div className={styles.eyebrowGreen}>PRECISION + PERFORMANCE</div>
-            <h2 className={styles.precisionTitle}>Precision Without Compromising Production Speed</h2>
-            <p className={styles.precisionDesc}>
-              Complex manufacturing applications often demand extremely tight tolerances. Our Vision AI systems are
-              engineered around the required accuracy, resolution, repeatability and production cycle time — not simply
-              around the choice of camera.
-            </p>
-
-            <div className={styles.statMetricsGrid}>
-              <div className={styles.statMetricBox}>
-                <span className={styles.statMetricVal}>100%</span>
-                <span className={styles.statMetricLabel}>Zero-Miss Detection</span>
-              </div>
-              <div className={styles.statMetricBox}>
-                <span className={styles.statMetricVal}>98%</span>
-                <span className={styles.statMetricLabel}>Reduction in False Positives</span>
-              </div>
-              <div className={styles.statMetricBox}>
-                <span className={styles.statMetricVal}>&lt;10ms</span>
-                <span className={styles.statMetricLabel}>Edge Inference Latency</span>
-              </div>
-              <div className={styles.statMetricBox}>
-                <span className={styles.statMetricVal}>24/7</span>
-                <span className={styles.statMetricLabel}>Closed-Loop Upstream Diagnostics</span>
-              </div>
-            </div>
-
-            <FlowChain nodes={precisionNodes} />
-
-            <div style={{ marginTop: '28px' }}>
-              <Link href="/success-stories/precision-vision-ai-setup" className={styles.btnPrimary}>
-                Explore Precision Vision AI Setup →
-              </Link>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* 5. VISION AI IN ACTION / SUCCESS STORIES (PDF Page 3) */}
-      <section id="case-studies" className={styles.sectionCaseStudies}>
-        <h2 className={styles.csMainTitle}>Vision AI in Action</h2>
-
-        {/* Featured Success Story: UV Light-Based Inspection (Copied from Home Page Machine Vision Solution) */}
-        <div className={styles.featuredCsCard}>
-          <div className={styles.csVisualBox}>
-            <img
-              src="/images/uv_light_defect_detection.png"
-              alt="UV Light-Based Inspection"
-              width="1024"
-              height="1024"
-              className={styles.realImg}
-            />
-          </div>
-
-          <div>
-            <div className={styles.csFeaturedTag}>FEATURED SUCCESS STORY</div>
-            <h3 className={styles.csFeaturedTitle}>UV Light-Based Inspection</h3>
-            <h4 className={styles.csSubtitle}>
-              Transforming Manufacturing Quality with Visual Intelligence — Powered by AI
-            </h4>
-
-            <p className={styles.csDetailRow}>
-              <span className={styles.csDetailLabel}>Industry — </span>Manufacturing · Quality Inspection
-            </p>
-            <p className={styles.csDetailRow}>
-              <span className={styles.csDetailLabel}>Challenge — </span>Micro-crack &amp; surface defect detection at line speed
-            </p>
-            <p className={styles.csDetailRow}>
-              <span className={styles.csDetailLabel}>Solution — </span>UV Camera + AI + Lighting + Fixture + Automation
-            </p>
-            <p className={styles.csDetailRow}>
-              <span className={styles.csDetailLabel}>Outcome — </span>Verified real-time zero-defect inspection
-            </p>
-
-            <p className={styles.csBodyPara}>
-              Specialized ultraviolet illumination coupled with high-resolution vision models for micro-crack detection
-              and surface integrity inspection. IdentifYou uses Visual Intelligence and AI to help manufacturers
-              continuously understand what is happening on the production line, identify quality risks and turn visual
-              information into real-time operational decisions — detecting defects, verifying processes, identifying
-              deviations and enabling automated decisions in real time.
-            </p>
-            <p className={styles.csBodyPara}>
-              By engineering AI-driven visual inspection into the manufacturing process, quality control can move from
-              a reactive cost centre to a proactive capability that improves quality, reduces waste, strengthens
-              process control and drives operational performance.
-            </p>
-
-            <div className={styles.csStatBadges}>
-              <span className={styles.csStatBadge}>Inspection Accuracy</span>
-              <span className={styles.csStatBadge}>Cycle Time</span>
-              <span className={styles.csStatBadge}>Throughput</span>
-              <span className={styles.csStatBadge}>Manual Inspection Reduction</span>
-            </div>
-
-            <Link href="/success-stories/advanced-vision-inspection-surface" className={styles.btnPrimary}>
-              View Vision AI Success Story →
-            </Link>
-          </div>
-        </div>
-
-        {/* 6. THREE SUCCESS STORY CARDS (PDF Page 3) */}
-        <div className={styles.csThreeGrid}>
-          {threeCaseStudies.map((cs) => (
-            <div key={cs.title} className={styles.csCard}>
-              <div>
-                <div className={styles.csGridTag}>{cs.tag}</div>
-                <h3 className={styles.csGridTitle}>{cs.title}</h3>
-                <p className={styles.csDesc}>{cs.desc}</p>
+      {/* 5. VISION AI IN ACTION: FEATURED STORY */}
+      <section className={`${styles.sec} ${styles.lightSec}`}>
+        <div className={styles.w}>
+          <p className={styles.kick}>Vision AI in action</p>
+          <h2 className={styles.h2}>Featured Success Story</h2>
+          <div className={styles.feat}>
+            <div className={styles.featImg} role="img" aria-label="UV light-based inspection" />
+            <div className={styles.featBody}>
+              <p className={styles.kick}>Manufacturing · Quality inspection</p>
+              <h3>UV Light-Based Inspection</h3>
+              <p className={styles.featSubtitle}>
+                Transforming Manufacturing Quality with Visual Intelligence, Powered by AI
+              </p>
+              <div className={styles.facts}>
+                <div>
+                  <b>Challenge:</b> Micro-crack &amp; surface defect detection at line speed
+                </div>
+                <div>
+                  <b>Solution:</b> UV Camera + AI + Lighting + Fixture + Automation
+                </div>
+                <div>
+                  <b>Outcome:</b> Verified real-time zero-defect inspection
+                </div>
               </div>
-              <Link
-                href={cs.url}
-                className={styles.csLink}
-              >
+              <p className={styles.featPara}>
+                Specialized ultraviolet illumination coupled with high-resolution vision models for micro-crack
+                detection and surface integrity inspection. Quality control moves from a reactive cost centre to a
+                proactive capability that improves quality, reduces waste and strengthens process control.
+              </p>
+              <div className={styles.featChips}>
+                <span>Inspection Accuracy</span>
+                <span>Cycle Time</span>
+                <span>Throughput</span>
+                <span>Manual Inspection Reduction</span>
+              </div>
+              <Link className={styles.inlineLink} href="/success-stories/advanced-vision-inspection-surface">
                 View Vision AI Success Story →
               </Link>
             </div>
-          ))}
+          </div>
         </div>
       </section>
 
-      {/* 7. FROM VISION INSPECTION TO PRODUCTION-READY AUTOMATION (PDF Page 3 Bottom - Dark Section) */}
-      <section className={styles.sectionDarkDifference}>
-        <div className={styles.darkDiffCard}>
-          <div className={styles.eyebrowGreen}>THE DIFFERENCE</div>
-          <h2 className={styles.darkCellTitle}>From Vision Inspection to Production-Ready Automation</h2>
-          <p className={styles.darkDiffDesc}>
+      {/* 6. SUCCESS STORIES 2026 */}
+      <section className={`${styles.sec} ${styles.dk} ${styles.dkDeep}`} id="success-stories">
+        <div className={styles.w}>
+          <div className={styles.storiesHead}>
+            <div>
+              <p className={styles.kick}>Success stories 2026</p>
+              <h2 className={styles.h2}>
+                Vision AI, engineered for the <span>Production Line.</span>
+              </h2>
+            </div>
+            <p className={styles.lede}>
+              Customer success stories across automotive, glass, assembly, metals, textiles and effluent treatment.
+            </p>
+          </div>
+          <div className={styles.jump}>
+            {jumpLinks.map((link) => (
+              <a key={link.href} href={link.href}>
+                {link.label}
+              </a>
+            ))}
+          </div>
+          <div className={styles.stack}>
+            {stackLayers.map((layer) => (
+              <div key={layer.key} className={styles.stackItem}>
+                <b>{layer.key}</b>
+                <p>{layer.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className={styles.cases}>
+            {brochureCases.map((item) => (
+              <article key={item.id} className={styles.caseCard} id={item.id}>
+                <div
+                  className={`${styles.casePic} ${
+                    item.picVariant === 'sketch'
+                      ? styles.casePicSketch
+                      : item.picVariant === 'cover'
+                      ? styles.casePicCover
+                      : ''
+                  }`}
+                >
+                  <img src={item.image} alt={item.alt} loading="lazy" />
+                </div>
+                <p className={styles.caseCap}>{item.caption}</p>
+                <div className={styles.caseBody}>
+                  <p className={styles.caseInd}>{item.industry}</p>
+                  <h3>{item.title}</h3>
+                  <div className={styles.caseBig}>
+                    <b>{item.metricValue}</b>
+                    <span>{item.metricLabel}</span>
+                  </div>
+                  <ul className={styles.pts}>
+                    {item.points.map((pt) => (
+                      <li key={pt.lead}>
+                        <strong>{pt.lead}</strong> {pt.text}
+                      </li>
+                    ))}
+                  </ul>
+                  {item.href && item.linkLabel && (
+                    <div className={styles.caseLinkWrap}>
+                      <Link className={styles.inlineLink} href={item.href}>
+                        {item.linkLabel}
+                      </Link>
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. MORE STORIES */}
+      <section className={`${styles.sec} ${styles.lightSec}`} style={{ padding: '64px 0' }}>
+        <div className={styles.w}>
+          <p className={styles.kick}>More success stories</p>
+          <div className={styles.moreGrid}>
+            <Link className={styles.moreCard} href="/success-stories">
+              <small>RENEWABLE ENERGY · PREDICTIVE AI</small>
+              <h4>Transforming Wind Turbine Telemetry into Predictive AI Intelligence</h4>
+              <p>
+                Real-time predictive AI for failure prevention, gearbox health monitoring and energy yield optimisation.
+              </p>
+            </Link>
+            <Link className={styles.moreCard} href="/success-stories">
+              <small>ALL INDUSTRIES</small>
+              <h4>Browse every IdentifYou success story →</h4>
+              <p>
+                Vision AI, industry automation, data engineering and intelligent business, across manufacturing, finance
+                and healthcare.
+              </p>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. THE DIFFERENCE */}
+      <section className={`${styles.sec} ${styles.dk} ${styles.dkAlt}`}>
+        <div className={styles.w}>
+          <p className={styles.kick}>The difference</p>
+          <h2 className={styles.h2}>
+            From Vision Inspection to <span>Production-Ready Automation</span>
+          </h2>
+          <p className={styles.lede}>
             Industrial inspection is not just about seeing a defect. It is about reliably inspecting the right feature,
-            at the right accuracy, at production speed — and automatically acting on the result.
+            at the right accuracy, at production speed, and automatically acting on the result.
           </p>
-
-          <div style={{ marginBottom: '32px' }}>
-            <FlowChain nodes={topSenseFlow} />
+          <div className={styles.flow}>
+            {differenceFlow.map((node, idx) => (
+              <React.Fragment key={node}>
+                <span>{node}</span>
+                {idx < differenceFlow.length - 1 && <i>→</i>}
+              </React.Fragment>
+            ))}
           </div>
-
-          <div className={styles.stackedFlowGrid}>
-            <div className={styles.stackedFlowBlock}>
-              <div className={styles.stackedTitle}>1. Advanced Imaging</div>
-              <div className={styles.stackedSub}>2D · 3D · UV · Thermal</div>
-            </div>
-            <div className={styles.stackedFlowBlock}>
-              <div className={styles.stackedTitle}>2. AI &amp; Vision Intelligence</div>
-              <div className={styles.stackedSub}>Detection · Classification · Anomaly Detection · Measurement</div>
-            </div>
-            <div className={styles.stackedFlowBlock}>
-              <div className={styles.stackedTitle}>3. Precision Engineering</div>
-              <div className={styles.stackedSub}>Fixtures · Nests · Tooling · Positioning</div>
-            </div>
-            <div className={styles.stackedFlowBlock}>
-              <div className={styles.stackedTitle}>4. Industrial Automation</div>
-              <div className={styles.stackedSub}>Conveyors · Robots · Pick &amp; Place · PLC · Sorting</div>
-            </div>
-            <div className={styles.stackedFlowBlock}>
-              <div className={styles.stackedTitle}>5. Production Deployment</div>
-              <div className={styles.stackedSub}>Cycle Time · Throughput · Integration · Commissioning</div>
-            </div>
+          <div className={styles.steps5}>
+            {differenceSteps.map((step) => (
+              <div key={step.num} className={styles.stepCard}>
+                <span className={styles.stepNum}>{step.num}</span>
+                <h4>{step.title}</h4>
+                <p>{step.desc}</p>
+              </div>
+            ))}
           </div>
-
-          <p className={styles.diffSummaryQuote}>
+          <p className={styles.closing}>
             From a proof-of-concept on the lab bench to a production-ready inspection cell on the factory floor.
           </p>
         </div>
       </section>
 
-      {/* 8. VISION AI POINT OF VIEW (PDF Page 4 Top) */}
-      {/* <section className={styles.sectionPov}>
-        <div className={styles.container}>
-          <div className={styles.eyebrowGreen}>VISION AI POINT OF VIEW</div>
-
-          <div className={styles.povThreeGrid}>
-            <div className={styles.povCard}>
-              <div>
-                <div className={styles.povImgBox}>
-                  <img
-                    src="/images/threed_component_profiling.png"
-                    alt="3D-scanned component with dimensional overlays"
-                    width="600"
-                    height="400"
-                    className={styles.realImg}
-                  />
-                </div>
-                <h3 className={styles.povTitle}>Why 3D Profiling Is Transforming Industrial Inspection</h3>
-                <p className={styles.povDesc}>
-                  Explore how 3D profiling enables manufacturers to inspect complex geometry, depth, height, profiles
-                  and dimensional characteristics that conventional 2D vision may not reliably capture.
-                </p>
-              </div>
-              <Link href="/deep-tech/vision-ai/identifyou-visionai-intro" className={styles.csLink}>
-                Read the POV →
-              </Link>
-            </div>
-
-            <div className={styles.povCard}>
-              <div>
-                <span className={styles.placeholderBadge}>[Future Vision AI POV]</span>
-                <h3 className={styles.povTitle}>[Future Vision AI POV]</h3>
-                <p className={styles.povDesc}>[Teaser pending]</p>
-              </div>
-              <Link href="/success-stories" className={styles.csLink}>
-                Read the POV →
-              </Link>
-            </div>
-
-            <div className={styles.povCard}>
-              <div>
-                <span className={styles.placeholderBadge}>[Future Vision AI POV]</span>
-                <h3 className={styles.povTitle}>[Future Vision AI POV]</h3>
-                <p className={styles.povDesc}>[Teaser pending]</p>
-              </div>
-              <Link href="/success-stories" className={styles.csLink}>
-                Read the POV →
-              </Link>
-            </div>
+      {/* 9. FINAL CTA */}
+      <section className={styles.cta}>
+        <div className={styles.w}>
+          <h2>Ready to See What Your Inspection Process Is Missing?</h2>
+          <p>
+            Make your line your next intelligent success story. Higher yield, fewer false rejects, real-time quality
+            decisions. Share your parts and defect samples; we&apos;ll show you what your line can see, measure and
+            automate.
+          </p>
+          <div className={styles.ctaRow}>
+            <Link className={`${styles.btn} ${styles.btnDark}`} href="/contact">
+              Talk to a Vision AI Expert
+            </Link>
           </div>
-        </div>
-      </section> */}
-
-      {/* 9. TECHNOLOGY & PARTNERSHIP ECOSYSTEM (PDF Page 4 Middle) */}
-      {/* <section className={styles.sectionPartners}>
-        <div className={styles.eyebrowGreen}>TECHNOLOGY &amp; PARTNERSHIP ECOSYSTEM</div>
-        <h2 className={styles.csMainTitle}>Powered by the Right Technology Ecosystem</h2>
-        <p style={{ maxWidth: '720px', margin: '0 auto', fontSize: '15px', color: '#5B6862' }}>
-          Production-grade Vision AI requires the right combination of cameras, sensors, optics, lighting, computing,
-          automation and industrial engineering.
-        </p>
-
-        <div className={styles.partnersGrid}>
-          <div className={styles.partnerCard}>
-            <h3 className={styles.partnerTitle}>[Basler Cameras]</h3>
-            <p className={styles.partnerDesc}>
-              [Partnership / technology description — pending confirmation]
-            </p>
+          <div className={styles.contact}>
+            <a href="mailto:ai.support@identifyyou.in">ai.support@identifyyou.in</a>
+            <a href="tel:+919597046682">+91 9597046682</a>
           </div>
-          <div className={styles.partnerCard}>
-            <h3 className={styles.partnerTitle}>[Partner Name]</h3>
-            <p className={styles.partnerDesc}>
-              [Technology / capability — pending confirmation]
-            </p>
-          </div>
-          <div className={styles.partnerCard}>
-            <h3 className={styles.partnerTitle}>[Partner Name]</h3>
-            <p className={styles.partnerDesc}>
-              [Technology / capability — pending confirmation]
-            </p>
-          </div>
-        </div>
-      </section> */}
-
-      {/* 10. FINAL CTA (PDF Page 4 Bottom)  */}
-      <section className={styles.sectionCta}>
-        <div className={styles.ctaCardLight}>
-          <h2 className={styles.ctaTitleLight}>
-            Ready to See What Your Inspection Process Is Missing?
-          </h2>
-          <Link href="/contact" className={styles.btnPrimary}>
-            Talk to a Vision AI Expert
-          </Link>
         </div>
       </section>
 
-      {/* FOOTER */}
       <Footer />
     </div>
   )

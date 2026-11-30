@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { useState, useEffect, useRef } from 'react'
 import styles from './Header.module.css'
 
@@ -55,10 +56,16 @@ const megaMenuData: Record<
 }
 
 export function Header({ logo, navItems = defaultNav, ctaButton }: HeaderProps) {
+  const pathname = usePathname()
   const [openDropdown, setOpenDropdown] = useState<string | null>(null)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
   const headerRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    setOpenDropdown(null)
+    setMobileOpen(false)
+  }, [pathname])
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 1060px)')
@@ -108,7 +115,9 @@ export function Header({ logo, navItems = defaultNav, ctaButton }: HeaderProps) 
                   <div key={key} className={styles.navItem}>
                     {item.subItems ? (
                       <button
+                        type="button"
                         onClick={(e) => toggleDropdown(key, e)}
+                        aria-expanded={isOpen}
                         className={`${styles.navLink} ${isOpen ? styles.navLinkOpen : ''}`}
                       >
                         <span>{item.label}</span>
@@ -208,7 +217,11 @@ export function Header({ logo, navItems = defaultNav, ctaButton }: HeaderProps) 
                     <Link
                       href={sub.href}
                       className={styles.megaLink}
-                      onClick={() => setOpenDropdown(null)}
+                      onClick={() => {
+                        if (pathname === sub.href) {
+                          setOpenDropdown(null)
+                        }
+                      }}
                     >
                       {sub.label}
                     </Link>
