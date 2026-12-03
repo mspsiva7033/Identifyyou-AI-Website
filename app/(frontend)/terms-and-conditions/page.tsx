@@ -18,7 +18,7 @@ export default async function TermsAndConditionsPage() {
 
   return (
     <LegalDocumentView
-      title="Terms and Conditions"
+      title="Terms & Conditions"
       breadcrumbTitle="Terms & Conditions"
       doc={doc}
     />

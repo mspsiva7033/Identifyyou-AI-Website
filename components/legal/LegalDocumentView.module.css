@@ -2,203 +2,186 @@
   background-color: #FFFFFF;
   color: #12181B;
   min-height: 100vh;
-  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-ibm-plex, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif);
   display: flex;
   flex-direction: column;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
 
 .main {
   flex: 1;
 }
 
-.container {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: clamp(36px, 5vw, 64px) 24px 96px;
+.legalWrap {
+  padding: 54px 0 96px;
+  background: #FFFFFF;
 }
 
-.title {
-  font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif;
-  font-size: clamp(36px, 4.6vw, 54px);
+.w {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.legalDoc {
+  max-width: 880px;
+  margin: 0 auto;
+  font-size: 16px;
+  line-height: 1.75;
+  color: #222825;
+}
+
+.docTitle {
+  font-family: var(--font-manrope, 'Manrope', sans-serif);
+  font-size: clamp(32px, 3.8vw, 44px);
   font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 20px;
   color: #5E8A1E;
   line-height: 1.15;
-  margin: 0 0 24px;
-  letter-spacing: -0.025em;
+  border-top: 0;
+  padding-top: 0;
 }
 
-/* Callout Box matching the reference design */
-.calloutBox {
+/* Meta Callout Box matching deiaaix.css */
+.metaBox {
   background: #F4F5F3;
-  border: 1px solid #E2E6DF;
-  border-left: 3px solid #5E8A1E;
+  border: 1px solid #E3E7E1;
+  border-left: 4px solid #5E8A1E;
   border-radius: 10px;
-  padding: 16px 22px;
+  padding: 18px 24px;
   margin-bottom: 38px;
 }
 
-.calloutOrg {
-  font-family: 'Manrope', sans-serif;
+.mbOrg {
+  font-family: var(--font-manrope, 'Manrope', sans-serif);
   font-weight: 700;
-  color: #0F172A;
-  font-size: 15.5px;
-  letter-spacing: -0.01em;
+  font-size: 15px;
   line-height: 1.35;
+  color: #12181B;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #E3E7E1;
+  margin-bottom: 12px;
 }
 
-.calloutDivider {
-  height: 1px;
-  background: #E2E6DF;
-  margin: 11px 0 13px;
-}
-
-.calloutMeta {
+.mbDetails {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 18px;
   font-size: 14px;
-  line-height: 1.5;
-  color: #475569;
+  color: #12181B;
+  line-height: 1.6;
 }
 
-.calloutMetaItem {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.calloutMetaItem strong {
+.mbDetails b {
+  color: #12181B;
   font-weight: 700;
-  color: #0F172A;
 }
 
-.calloutMetaItem span {
-  color: #475569;
-}
-
-.calloutSep {
-  color: #CBD5E1;
+.sep {
+  color: #CBD2CC;
+  margin: 0 12px;
   font-weight: 300;
   user-select: none;
 }
 
-@media (max-width: 768px) {
-  .calloutSep {
-    display: none;
-  }
-  .calloutMeta {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
-}
-
-.calloutLink {
+.mbDetails a {
   color: #5E8A1E;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
-  transition: color 150ms ease;
 }
 
-.calloutLink:hover {
-  color: #3B6B11;
+.mbDetails a:hover {
+  color: #16210A;
 }
 
-.calloutDot {
-  margin: 0 6px;
-  color: #94A3B8;
-}
-
-/* Document Article and Typography */
-.docArticle {
-  margin-top: 0;
-}
-
+/* Document Body Typography */
 .docContent {
-  font-family: 'IBM Plex Sans', sans-serif;
-  font-size: 16px;
-  line-height: 1.85;
-  color: #334155;
+  font-family: var(--font-ibm-plex, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif);
+  font-size: inherit;
+  line-height: inherit;
+  color: #222825;
 }
 
 .docContent h1,
 .docContent h2 {
-  font-family: 'Manrope', sans-serif;
-  font-size: clamp(22px, 2.6vw, 28px);
+  font-family: var(--font-manrope, 'Manrope', sans-serif);
+  font-size: 22px;
   font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 40px 0 14px;
+  padding-top: 24px;
+  border-top: 1px solid #E3E7E1;
   color: #5E8A1E;
-  margin-top: 44px;
-  margin-bottom: 16px;
   line-height: 1.3;
 }
 
 .docContent h1:first-child,
 .docContent h2:first-child {
-  margin-top: 0;
+  margin-top: 36px;
+  padding-top: 0;
+  border-top: 0;
 }
 
-/* Subtopics (like 4.1, 4.2) and headings remain black */
-.docContent h3,
+.docContent h3 {
+  font-family: var(--font-manrope, 'Manrope', sans-serif);
+  font-size: 18px;
+  font-weight: 700;
+  margin: 28px 0 12px;
+  color: #12181B;
+  line-height: 1.35;
+}
+
 .docContent h4,
 .docContent h5,
 .docContent h6 {
-  font-family: 'Manrope', sans-serif;
-  font-size: 17px;
+  font-family: var(--font-manrope, 'Manrope', sans-serif);
+  font-size: 16px;
   font-weight: 700;
-  color: #0F172A;
-  margin-top: 24px;
-  margin-bottom: 12px;
+  margin: 20px 0 10px;
+  color: #12181B;
 }
 
 .docContent p {
-  margin-top: 0;
-  margin-bottom: 20px;
-  color: #334155;
-  text-align: justify;
-  text-justify: inter-word;
-  hyphens: none;
-  -webkit-hyphens: none;
-  word-break: normal;
+  margin: 0 0 16px;
+  text-align: left;
+  color: #222825;
 }
 
-.docContent strong {
+.docContent strong,
+.docContent b {
   font-weight: 700;
-  color: #0F172A;
+  color: #12181B;
 }
 
-.docContent ul,
+.docContent ul {
+  margin: 0 0 20px 24px;
+  padding: 0;
+  list-style: disc;
+}
+
 .docContent ol {
-  margin-top: 0;
-  margin-bottom: 24px;
-  padding-left: 24px;
+  margin: 0 0 20px 24px;
+  padding: 0;
+  list-style: decimal;
 }
 
 .docContent li {
-  margin-bottom: 10px;
-  line-height: 1.75;
-  text-align: justify;
-  text-justify: inter-word;
-  hyphens: none;
-  -webkit-hyphens: none;
-  word-break: normal;
-}
-
-.docContent li::marker {
-  color: #5E8A1E;
+  margin-bottom: 8px;
+  text-align: left;
 }
 
 .docContent a {
   color: #5E8A1E;
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
-  font-weight: 500;
-  transition: color 150ms ease;
 }
 
 .docContent a:hover {
-  color: #3B6B11;
+  color: #16210A;
 }
 
 .docContent blockquote {
@@ -207,14 +190,13 @@
   background: #F4F5F3;
   border-left: 4px solid #5E8A1E;
   border-radius: 0 8px 8px 0;
-  color: #475569;
-  font-style: italic;
+  color: #222825;
 }
 
 .docContent table {
   width: 100%;
   border-collapse: collapse;
-  margin: 28px 0;
+  margin: 24px 0;
   font-size: 14.5px;
 }
 
@@ -222,68 +204,41 @@
 .docContent td {
   padding: 12px 16px;
   text-align: left;
-  border: 1px solid #E2E6DF;
+  border: 1px solid #E3E7E1;
 }
 
 .docContent th {
   background: #F4F5F3;
   font-weight: 700;
-  color: #0F172A;
+  color: #12181B;
 }
 
-.docContent tr:nth-child(even) {
-  background: #FAFAFA;
-}
+@media (max-width: 768px) {
+  .sep {
+    display: none;
+  }
 
-.docContent hr {
-  border: none;
-  border-top: 1px solid #E2E6DF;
-  margin: 36px 0;
-}
-
-/* Contact box at bottom */
-.contactBox {
-  margin-top: 56px;
-  padding: 24px 28px;
-  background: #F4F5F3;
-  border: 1px dashed #5E8A1E;
-  border-radius: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.contactBoxTitle {
-  font-family: 'Manrope', sans-serif;
-  font-size: 16px;
-  font-weight: 700;
-  color: #0F172A;
-}
-
-.contactBoxText {
-  font-size: 14.5px;
-  color: #475569;
-  margin: 0;
-}
-
-.contactBoxText a {
-  color: #5E8A1E;
-  font-weight: 600;
-  text-decoration: underline;
+  .mbDetails > span {
+    margin-right: 14px;
+    margin-bottom: 4px;
+  }
 }
 
 @media (max-width: 640px) {
-  .container {
-    padding: 28px 18px 64px;
+  .w {
+    padding: 0 16px;
   }
 
-  .metaRow {
-    gap: 14px;
-    flex-direction: column;
-    align-items: flex-start;
+  .legalWrap {
+    padding: 36px 0 64px;
   }
 
-  .calloutBox {
-    padding: 18px 20px;
+  .legalDoc {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .metaBox {
+    padding: 16px 18px;
   }
 }
