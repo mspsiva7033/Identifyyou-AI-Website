@@ -5069,6 +5069,71 @@ export async function seed() {
   } catch (err) {
     console.warn('Note on blog seeding:', err instanceof Error ? err.message : err)
   }
+
+  // Seed initial Leadership Team members if missing
+  try {
+    const leadershipMembers = [
+      {
+        name: 'Sathesh (Ram) Seetharaman',
+        role: 'CEO',
+        category: 'Executive Leadership',
+        experience: 'Ex Honeywell, JCI, TCS, Infosys',
+        displayOrder: 1,
+        status: 'published',
+      },
+      {
+        name: 'Muthukanaga Lakshmi',
+        role: 'Senior Vice President, Technology & Operations',
+        category: 'Technology & Operations',
+        experience: 'Stanford Certified ML Professional',
+        displayOrder: 2,
+        status: 'published',
+      },
+      {
+        name: 'Shenbagaraman Gomathinayagam',
+        role: 'Director, Data & AI Engineering',
+        category: 'Data & AI Engineering',
+        experience: 'Ex Honeywell, Resideo',
+        displayOrder: 3,
+        status: 'published',
+      },
+      {
+        name: 'Srivisahanathan Karthikayan',
+        role: 'Director, AI & Digital Engineering',
+        category: 'Digital Engineering',
+        experience: 'Ex Honeywell, Oracle',
+        displayOrder: 4,
+        status: 'published',
+      },
+      {
+        name: 'Venkadesan Balasubramanian',
+        role: 'Director, Industrial Automation & IIOT',
+        category: 'Industrial Automation & IIOT',
+        experience: 'Ex Ramco, LML',
+        displayOrder: 5,
+        status: 'published',
+      },
+    ]
+
+    let seededLeadership = 0
+    for (const member of leadershipMembers) {
+      const existing = await payload.find({
+        collection: 'leadership-team',
+        where: { name: { equals: member.name } },
+        limit: 1,
+      })
+      if (existing.docs.length === 0) {
+        await payload.create({
+          collection: 'leadership-team',
+          data: member as any,
+        })
+        seededLeadership++
+      }
+    }
+    console.log(`Leadership Team check complete (seeded ${seededLeadership} new members).`)
+  } catch (err) {
+    console.warn('Note on leadership team seeding:', err instanceof Error ? err.message : err)
+  }
 }
 
 if (process.argv[2] === '--run') {

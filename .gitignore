@@ -71,3 +71,6 @@ CLAUDE.md
 .gemini/
 .agent/
 .agents/
+
+# Local deployment guide
+NGINX_DEPLOYMENT_GUIDE.md

@@ -542,6 +542,17 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 16px;
   padding: 24px;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: #ffffff;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.challenge:hover {
+  border-color: #94c640;
+  transform: translateY(-3px);
+  color: #ffffff !important;
 }
 
 .challenge small {
@@ -567,10 +578,11 @@
 }
 
 .challengeFix {
-  margin-top: 12px;
+  margin-top: auto;
+  padding-top: 12px;
   font-size: 13px;
   font-weight: 700;
-  color: #94c640;
+  color: #94c640 !important;
 }
 
 /* Systems */

@@ -276,42 +276,72 @@ export default function DeepTechDEIAAIXPage() {
           <p className={styles.eyebrow}>Challenges it addresses</p>
           <h2 className={styles.h2}>The KPIs DEIA AIX protects.</h2>
           <div className={styles.challenges}>
-            <div className={styles.challenge}>
+            <a
+              className={styles.challenge}
+              href="https://deiaaix.ai/production-command-center.html?utm_source=identifyyou.ai&utm_medium=referral&utm_campaign=deia_aix_page"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <small>KPI AT RISK · OEE</small>
               <h4>Losses surface a day late</h4>
               <p>Problems show up in the next day’s report, after the shift that could have recovered them.</p>
               <p className={styles.challengeFix}>→ Production Command Center, Plant AIX</p>
-            </div>
-            <div className={styles.challenge}>
+            </a>
+            <a
+              className={styles.challenge}
+              href="https://deiaaix.ai/procurement-command-center.html?utm_source=identifyyou.ai&utm_medium=referral&utm_campaign=deia_aix_page"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <small>KPI AT RISK · MATERIAL AVAILABILITY</small>
               <h4>Shortages found when the line stops</h4>
               <p>Nobody sees a critical material running out until production is waiting.</p>
               <p className={styles.challengeFix}>→ Procurement Command Center</p>
-            </div>
-            <div className={styles.challenge}>
+            </a>
+            <a
+              className={styles.challenge}
+              href="https://deiaaix.ai/machine-aix.html?utm_source=identifyyou.ai&utm_medium=referral&utm_campaign=deia_aix_page"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <small>KPI AT RISK · UNPLANNED DOWNTIME</small>
               <h4>Machine warnings no one sees</h4>
               <p>The warning is in the machine data, lost among thousands of signals.</p>
               <p className={styles.challengeFix}>→ Machine AIX</p>
-            </div>
-            <div className={styles.challenge}>
+            </a>
+            <a
+              className={styles.challenge}
+              href="https://deiaaix.ai/viz-aix.html?utm_source=identifyyou.ai&utm_medium=referral&utm_campaign=deia_aix_page"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <small>KPI AT RISK · TRUST IN THE NUMBERS</small>
               <h4>Every plant has its own number</h4>
               <p>Meetings argue about the number instead of the action.</p>
               <p className={styles.challengeFix}>→ Viz AIX</p>
-            </div>
-            <div className={styles.challenge}>
+            </a>
+            <a
+              className={styles.challenge}
+              href="https://deiaaix.ai/service-command-center.html?utm_source=identifyyou.ai&utm_medium=referral&utm_campaign=deia_aix_page"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <small>KPI AT RISK · SLA COMPLIANCE</small>
               <h4>Service starts when the customer calls</h4>
               <p>Field teams hear about a failing asset from the customer, not its data.</p>
               <p className={styles.challengeFix}>→ Service Command Center</p>
-            </div>
-            <div className={styles.challenge}>
+            </a>
+            <a
+              className={styles.challenge}
+              href="https://deiaaix.ai/production-command-center.html?utm_source=identifyyou.ai&utm_medium=referral&utm_campaign=deia_aix_page"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <small>KPI AT RISK · RETURN ON ACTIONS</small>
               <h4>Nobody checks if it worked</h4>
               <p>No one measures whether the KPI recovered, so the same problems return.</p>
               <p className={styles.challengeFix}>→ Production &amp; Procurement Command Centers</p>
-            </div>
+            </a>
           </div>
         </div>
       </section>
